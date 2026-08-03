@@ -1,0 +1,21 @@
+{
+  "name": "proposal-marketplace",
+  "description": "입찰 제안서 PPTX 자동 생성 플러그인 마켓플레이스",
+  "owner": {
+    "name": "stevehan",
+    "email": "stevehan@antigravity.kr"
+  },
+  "plugins": [
+    {
+      "name": "proposal-ppt",
+      "version": "4.1.0",
+      "description": "RFP 문서를 분석하여 Impact-8 구조의 입찰 제안서를 자동 생성 (PPTX / HTML+Gemini+Figma). 40~80장 고퀄리티 제안서.",
+      "author": {
+        "name": "stevehan",
+        "email": "stevehan@antigravity.kr"
+      },
+      "source": "./plugins/proposal-ppt",
+      "category": "productivity"
+    }
+  ]
+}

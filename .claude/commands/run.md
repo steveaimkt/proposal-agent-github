@@ -1,0 +1,1 @@
+output/$ARGUMENTS 폴더의 generate_제안서.py 스크립트를 실행해줘. 오류 나면 수정 후 재실행.

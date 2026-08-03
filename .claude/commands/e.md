@@ -1,0 +1,1 @@
+output/$ARGUMENTS 폴더의 proposal.html에 Gemini 디자인 디벨롭을 적용해줘

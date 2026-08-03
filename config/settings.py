@@ -16,6 +16,10 @@ class Settings(BaseModel):
     anthropic_api_key: str = os.getenv("ANTHROPIC_API_KEY", "")
     claude_model: str = os.getenv("CLAUDE_MODEL", "claude-sonnet-4-20250514")
 
+    # Gemini (HTML/Figma 파이프라인)
+    gemini_api_key: str = os.getenv("GEMINI_API_KEY", "")
+    gemini_model: str = os.getenv("GEMINI_MODEL", "gemini-2.0-flash")
+
     # Paths
     base_dir: Path = Path(__file__).parent.parent
     templates_dir: Path = base_dir / "templates"

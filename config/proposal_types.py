@@ -39,7 +39,7 @@ class ProposalTypeConfig:
     total_pages_range: tuple           # (min, max)
     phases: Dict[int, PhaseConfig]
     special_features: List[str]        # 특화 기능
-    recommended_style: str = "modern"
+    recommended_style: str = "kpr_modern"
 
 
 # 마케팅/PR 프로젝트 설정

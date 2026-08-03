@@ -1,7 +1,7 @@
 """
 제안서 콘텐츠 생성 에이전트 (v3.6 - Impact-8 Framework + 설득 구조 강화)
 
-실제 수주 성공 제안서 분석을 기반으로 개선된 8-Phase 구조
+KPR 현대자동차 제안서 분석을 기반으로 개선된 8-Phase 구조
 v3.6: Win Theme 전달 체인, Action Title 강제, C-E-I 설득 로직, KPIWithBasis
 """
 
@@ -191,7 +191,7 @@ class ContentGenerator(BaseAgent):
             project_name=input_data["project_name"],
             client_name=input_data["client_name"],
             submission_date=input_data.get("submission_date", ""),
-            company_name=input_data.get("company_name", "[회사명]"),
+            company_name=input_data.get("company_name", "안티그래비티"),
             proposal_type=proposal_type,
             one_sentence_pitch=one_sentence_pitch,
             key_differentiators=key_differentiators,
@@ -200,7 +200,7 @@ class ContentGenerator(BaseAgent):
             rfp_summary=rfp_analysis.model_dump(),
             teaser=teaser,
             phases=phases,
-            design_style="modern",
+            design_style="kpr_modern",
         )
 
     async def _generate_teaser(
@@ -727,7 +727,7 @@ Phase {phase_num}: {self.PHASE_TITLES[phase_num]}의 슬라이드 콘텐츠를 �
     def _get_phase_system_prompt(self, phase_num: int) -> str:
         """Phase별 기본 시스템 프롬프트"""
         base_prompt = """당신은 경쟁 입찰에서 승리하는 제안서를 작성하는 전문가입니다.
-Modern 제안서 스타일을 참고하여 설득력 있는 슬라이드를 생성합니다.
+KPR 현대자동차 제안서 스타일을 참고하여 설득력 있는 슬라이드를 생성합니다.
 
 ## Impact-8 Framework
 이 제안서는 Impact-8 Framework를 따릅니다:

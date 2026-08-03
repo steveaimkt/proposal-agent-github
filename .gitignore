@@ -1,0 +1,71 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
+venv/
+ENV/
+env/
+.venv/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Environment
+.env
+.env.local
+
+# Output
+output/*.pptx
+output/*.json
+
+# Logs
+*.log
+logs/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# === 기밀: 회사·고객 데이터 (절대 커밋 금지) ===
+company_data/
+제안요청서/*
+!제안요청서/.gitkeep
+output/*
+!output/.gitkeep
+input/*
+!input/.gitkeep
+디자인 레퍼런스/
+_archive/
+제안서 프로젝트 리빌딩/
+
+# 로컬 전용 Claude 설정
+.claude/settings.json
+.claude/settings.local.json
+
+# 산출물
+*.pptx
+*.key
+preview.html
+proposal.html

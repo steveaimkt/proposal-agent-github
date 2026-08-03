@@ -1,7 +1,7 @@
 """
-Modern 스타일 디자인 설정 ([발주처명] 제안서 기반)
+KPR 스타일 디자인 설정 (현대자동차 제안서 기반)
 
-실제 수주 성공 제안서를 분석하여 추출한 디자인 시스템
+현대자동차 24년 국내 소셜미디어 채널운영 제안서를 분석하여 추출한 디자인 시스템
 """
 
 from dataclasses import dataclass, field
@@ -32,8 +32,8 @@ class LayoutType(str, Enum):
 @dataclass
 class ColorPalette:
     """컬러 팔레트"""
-    primary: str = "#002C5F"           # 다크 블루
-    secondary: str = "#00AAD2"         # 스카이블루
+    primary: str = "#002C5F"           # 현대 블루 (다크)
+    secondary: str = "#00AAD2"         # 현대 스카이블루
     accent: str = "#E63312"            # 액센트 레드
     accent_secondary: str = "#00A19C"  # 청록색
 
@@ -317,10 +317,10 @@ class DifferentiationStyle:
 
 
 @dataclass
-class ProposalDesignStyle:
-    """Modern 전체 디자인 스타일 (v3.1)"""
-    name: str = "modern"
-    description: str = "Modern 제안서 스타일 - 모던하고 임팩트 있는 디자인"
+class KPRDesignStyle:
+    """KPR 전체 디자인 스타일 (v3.1)"""
+    name: str = "kpr_modern"
+    description: str = "KPR 현대자동차 제안서 스타일 - 모던하고 임팩트 있는 디자인"
 
     colors: ColorPalette = field(default_factory=ColorPalette)
     typography: Typography = field(default_factory=Typography)
@@ -340,8 +340,8 @@ class ProposalDesignStyle:
     differentiation: DifferentiationStyle = field(default_factory=DifferentiationStyle)
 
 
-# 기본 Modern 스타일 인스턴스
-DEFAULT_STYLE = ProposalDesignStyle()
+# 기본 KPR 스타일 인스턴스
+DEFAULT_KPR_STYLE = KPRDesignStyle()
 
 
 # Phase별 권장 스타일 (v3.1 - Win Theme, Story Title 추가)
@@ -582,7 +582,7 @@ def get_phase_style(phase_number: int) -> Dict:
 
 def export_to_pptx_theme() -> Dict:
     """PPTX 테마용 설정 내보내기"""
-    style = DEFAULT_STYLE
+    style = DEFAULT_KPR_STYLE
     return {
         "colors": {
             "accent1": style.colors.primary,

@@ -1,0 +1,9 @@
+{
+  "name": "proposal-ppt",
+  "version": "4.1.0",
+  "description": "RFP 문서를 분석하여 Impact-8 구조의 입찰 제안서를 자동 생성 (PPTX / HTML+Gemini디벨롭+Figma). slide_kit.py + slide_kit_html.py 기반 40~80장 고퀄리티 제안서.",
+  "author": {
+    "name": "stevehan",
+    "email": "stevehan@antigravity.kr"
+  }
+}

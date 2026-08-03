@@ -1,8 +1,8 @@
 """디자인 설정 모듈"""
 
-from .design_style import (
-    ProposalDesignStyle,
-    DEFAULT_STYLE,
+from .kpr_style import (
+    KPRDesignStyle,
+    DEFAULT_KPR_STYLE,
     PHASE_STYLES,
     get_phase_style,
     export_to_pptx_theme,
@@ -14,8 +14,8 @@ from .design_style import (
 )
 
 __all__ = [
-    "ProposalDesignStyle",
-    "DEFAULT_STYLE",
+    "KPRDesignStyle",
+    "DEFAULT_KPR_STYLE",
     "PHASE_STYLES",
     "get_phase_style",
     "export_to_pptx_theme",

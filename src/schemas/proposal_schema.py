@@ -1,8 +1,8 @@
 """
 제안서 콘텐츠 스키마 (v3.0 - Impact-8 Framework)
 
-Claude가 생성하고 [회사명]가 소비하는 중간 데이터 포맷
-수주 제안서 분석 기반 개선된 구조
+Claude가 생성하고 안티그래비티가 소비하는 중간 데이터 포맷
+KPR 제안서 분석 기반 개선된 구조
 """
 
 from enum import Enum
@@ -243,7 +243,7 @@ class KPIWithBasis(BaseModel):
                 "baseline": "3,500명",
                 "improvement": "+1,050명",
                 "calculation_basis": "인플루언서 협업 +10%, 릴스 확대 +12%, 이벤트 +8%",
-                "data_source": "유사 프로젝트 평균 성장률 참고"
+                "data_source": "유사 관광공사 평균 성장률 25% 참고"
             }
         }
 
@@ -277,7 +277,7 @@ class ExecutiveSummary(BaseModel):
     class Config:
         json_schema_extra = {
             "example": {
-                "project_objective": "10개월간 [프로젝트명] 브랜드 인지도 +20%p 상승, SNS 팔로워 +30% 성장",
+                "project_objective": "10개월간 상상플랫폼 브랜드 인지도 +20%p 상승, SNS 팔로워 +30% 성장",
                 "win_themes": [
                     {"name": "데이터 기반 타겟 마케팅", "description": "MZ세대 SNS 분석 기반 콘텐츠 최적화"},
                     {"name": "시민 참여형 브랜드 빌딩", "description": "러닝/요가/시네마 커뮤니티로 지속가능 브랜드 구축"},
@@ -329,7 +329,7 @@ class NextStep(BaseModel):
     class Config:
         json_schema_extra = {
             "example": {
-                "headline": "[프로젝트명]과 함께할 준비가 되어 있습니다",
+                "headline": "상상플랫폼과 함께할 준비가 되어 있습니다",
                 "steps": [
                     {"step_number": 1, "title": "계약 체결", "date": "2026.03", "description": "계약 조건 협의"},
                     {"step_number": 2, "title": "착수 보고", "date": "2026.03", "description": "상세 실행계획 확정"},
@@ -351,7 +351,7 @@ class ActionTitle(BaseModel):
 
     예시:
     - Topic Title: "시장 환경 분석"
-    - Action Title: "숏폼·로컬 트렌드가 [프로젝트명] 성장 기회"
+    - Action Title: "숏폼·로컬 트렌드가 상상플랫폼 성장 기회"
     """
 
     topic_title: str = Field(description="기존 주제 제목")
@@ -376,7 +376,7 @@ ACTION_TITLE_GUIDELINES = {
     ],
     "examples": [
         {"before": "사업 개요 및 목표", "after": "10개월간 브랜드 인지도 +20%p 달성이 핵심 과제"},
-        {"before": "홍보 환경 분석", "after": "숏폼·로컬 트렌드가 [프로젝트명] 성장 기회"},
+        {"before": "홍보 환경 분석", "after": "숏폼·로컬 트렌드가 상상플랫폼 성장 기회"},
         {"before": "타겟 분석", "after": "MZ세대 2030이 핵심, 하루 SNS 55분 사용"},
         {"before": "SNS 운영 전략", "after": "인스타그램 집중 운영으로 팔로워 5,000+ 달성"},
         {"before": "차별화 포인트", "after": "유사 사업 130% 목표 초과 달성, 검증된 실행력 보유"},
@@ -513,7 +513,7 @@ class ProposalContent(BaseModel):
     project_name: str
     client_name: str
     submission_date: str
-    company_name: str = "[회사명]"
+    company_name: str = "안티그래비티"
 
     # 제안서 유형
     proposal_type: ProposalType = ProposalType.GENERAL
@@ -558,14 +558,14 @@ class ProposalContent(BaseModel):
     )
 
     # 디자인 설정
-    design_style: Optional[str] = "modern"  # 디자인 스타일 프리셋
+    design_style: Optional[str] = "kpr_modern"  # 디자인 스타일 프리셋
     design_preferences: Optional[Dict[str, Any]] = None
 
     class Config:
         json_schema_extra = {
             "example": {
-                "project_name": "[예시] 소셜미디어 채널 운영 프로젝트",
-                "client_name": "[발주처명]",
+                "project_name": "2024 현대자동차 국내 소셜미디어 채널 운영",
+                "client_name": "현대자동차",
                 "submission_date": "2024-03-15",
                 "proposal_type": "marketing_pr",
                 "one_sentence_pitch": "모빌리티 리더십 채널로의 포지셔닝을 통해 EV/SDV 시대 브랜드 팬덤 구축",
@@ -696,15 +696,15 @@ PHASE_DEFINITIONS = {
 }
 
 
-# Modern 스타일 디자인 설정
-DESIGN_STYLE = {
-    "name": "modern",
-    "description": "Modern 제안서 스타일 - 모던하고 임팩트 있는 디자인",
+# KPR 스타일 디자인 설정
+KPR_DESIGN_STYLE = {
+    "name": "kpr_modern",
+    "description": "KPR 현대자동차 제안서 스타일 - 모던하고 임팩트 있는 디자인",
 
     # 컬러 팔레트
     "colors": {
-        "primary": "#002C5F",      # 다크 블루
-        "secondary": "#00AAD2",    # 스카이블루
+        "primary": "#002C5F",      # 현대 블루 (다크)
+        "secondary": "#00AAD2",    # 현대 스카이블루
         "accent": "#E63312",       # 액센트 레드
         "background": "#FFFFFF",
         "dark_bg": "#1A1A1A",      # 다크 배경

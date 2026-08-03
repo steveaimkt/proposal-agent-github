@@ -13,8 +13,8 @@
 - "열심히 하겠습니다" ❌ → "이 전략으로 하겠습니다" ✅
 - 경쟁사도 할 수 있는 것 ❌ → 우리만 할 수 있는 것 ✅
 
-## 레퍼런스 (수주 제안서 분석)
-레퍼런스 STRATEGY 섹션에서:
+## KPR 레퍼런스 (현대자동차 제안서)
+KPR STRATEGY 섹션(14p)에서:
 - "개념 리더십" 컨셉 제시
 - 오픈 이노베이션 2.0 커뮤니티 전략
 - 브랜드 팬덤 구축 방향 명확화
@@ -25,7 +25,7 @@
 - 기억에 남는 한 줄 컨셉
 - 프로젝트의 핵심 가치를 압축
 - 예시:
-  - "Positioning as a Leading Mobility Channel" 
+  - "Positioning as a Leading Mobility Channel" (KPR)
   - "Connect, Engage, Convert"
   - "데이터로 여는 새로운 팬덤 경험"
   - "3C 전략: Content, Community, Conversion"
@@ -84,7 +84,7 @@
 7. 경쟁사 비교표 (table or comparison)
 8. 성공 공식/증거 (content with key_message)
 
-## Modern 스타일 적용
+## KPR 스타일 적용
 - 컨셉은 대형 타이포그래피로 강조
 - 프레임워크는 다이어그램/도식화
 - 비교표는 우리 강점이 부각되는 디자인

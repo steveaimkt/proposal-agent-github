@@ -9,14 +9,14 @@ RFP(제안요청서) 문서를 입력받아 전문 컨설팅 수준의 PPTX 입�
 - **설득력 있는 구조**: Impact-8 Framework 기반 8단계 논리 전개
 - **전략적 메시지**: Win Theme을 통한 일관된 수주 전략
 - **데이터 기반**: KPI 산출 근거를 통한 신뢰성 확보
-- **프로페셔널 디자인**: Modern 디자인 시스템 적용
+- **프로페셔널 디자인**: KPR Modern 디자인 시스템 적용
 
 ### 1.3 역할 분리
 
 | 역할 | 담당 | 주요 기능 |
 |------|------|----------|
 | **Claude Code** | 콘텐츠 생성 | RFP 분석, Phase 0~7 콘텐츠 생성, 전략 도출 |
-| **[회사명]** | 문서화 | PPTX 변환, 디자인 적용, 차트/다이어그램 생성 |
+| **안티그래비티** | 문서화 | PPTX 변환, 디자인 적용, 차트/다이어그램 생성 |
 
 ---
 
@@ -41,7 +41,7 @@ RFP(제안요청서) 문서를 입력받아 전문 컨설팅 수준의 PPTX 입�
 │   │   └── phase7_investment.txt
 │   │
 │   └── design/
-│       └── design_style.py        # ★ Modern 디자인 시스템 (v3.1)
+│       └── kpr_style.py        # ★ KPR 디자인 시스템 (v3.1)
 │
 ├── src/
 │   ├── schemas/
@@ -80,7 +80,7 @@ RFP(제안요청서) 문서를 입력받아 전문 컨설팅 수준의 PPTX 입�
                                                                        │
                                                                        ▼
 ┌─────────────┐     ┌──────────────┐     ┌─────────────────┐     ┌────────────┐
-│  최종 PPTX  │ ◀── │  Modern Style│ ◀── │  PPTX Generator │ ◀── │ Proposal   │
+│  최종 PPTX  │ ◀── │  KPR Style   │ ◀── │  PPTX Generator │ ◀── │ Proposal   │
 │  제안서     │     │  적용        │     │  (슬라이드 생성) │     │ Content    │
 └─────────────┘     └──────────────┘     └─────────────────┘     └────────────┘
 ```
@@ -91,7 +91,7 @@ RFP(제안요청서) 문서를 입력받아 전문 컨설팅 수준의 PPTX 입�
 
 ### 3.1 8단계 구조
 
-실제 수주 제안서 분석을 기반으로 설계된 설득력 있는 8단계 구조
+KPR 현대자동차 제안서 분석을 기반으로 설계된 설득력 있는 8단계 구조
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────┐
@@ -299,7 +299,7 @@ WIN_THEMES = {
   • 인플루언서 협업: +10% (월 2회 × 10개월)
   • 릴스 콘텐츠 확대: +12% (주 3회 → 주 5회)
   • 참여형 이벤트: +8% (분기별 대형 이벤트)
-데이터 출처: 유사 프로젝트 평균 성장률 참고 ([공공기관] 2024)
+데이터 출처: 유사 관광공사 평균 성장률 25% 참고 (한국관광공사 2024)
 ```
 
 ---
@@ -361,7 +361,7 @@ WIN_THEMES = {
 
 ---
 
-## 5. Modern 디자인 시스템
+## 5. KPR Modern 디자인 시스템
 
 ### 5.1 컬러 팔레트
 
@@ -422,7 +422,7 @@ class ProposalContent(BaseModel):
     project_name: str
     client_name: str
     submission_date: str
-    company_name: str = "[회사명]"
+    company_name: str = "안티그래비티"
     proposal_type: ProposalType
 
     # 핵심 메시지
@@ -459,7 +459,7 @@ class KPIWithBasis(BaseModel):
     baseline: Optional[str]  # "3,500명"
     improvement: Optional[str]  # "+1,050명"
     calculation_basis: str   # "인플루언서 +10%, 릴스 +12%, 이벤트 +8%"
-    data_source: Optional[str]  # "유사 프로젝트 평균 참고"
+    data_source: Optional[str]  # "유사 관광공사 평균 참고"
 ```
 
 ---
@@ -523,7 +523,7 @@ python main.py analyze input/rfp.pdf
 
 ### 8.3 디자인 체크리스트
 
-- [ ] 컬러가 Modern 팔레트를 따르는가?
+- [ ] 컬러가 KPR 팔레트를 따르는가?
 - [ ] 폰트 크기가 일관성 있는가?
 - [ ] 여백이 충분한가?
 - [ ] 섹션 구분자가 시각적으로 명확한가?
@@ -535,14 +535,14 @@ python main.py analyze input/rfp.pdf
 
 | 버전 | 날짜 | 주요 변경 |
 |------|------|----------|
-| v3.0 | 2025.01 | Impact-8 Framework 도입, Modern 스타일 적용 |
+| v3.0 | 2025.01 | Impact-8 Framework 도입, KPR 스타일 적용 |
 | v3.1 | 2026.02 | Win Theme, Executive Summary, Next Step, Action Title, KPI 산출 근거 추가 |
 
 ---
 
 ## 10. 참고 자료
 
-- **레퍼런스 제안서**: 실제 수주 성공 제안서 (200p+) — 구조 분석 레퍼런스
-- **디자인 가이드**: `config/design/design_style.py`
+- **레퍼런스 제안서**: KPR 현대자동차 24년 국내 소셜미디어 채널운영 제안서 (221p)
+- **디자인 가이드**: `config/design/kpr_style.py`
 - **콘텐츠 가이드라인**: `config/prompts/content_guidelines.txt`
 - **스키마 정의**: `src/schemas/proposal_schema.py`

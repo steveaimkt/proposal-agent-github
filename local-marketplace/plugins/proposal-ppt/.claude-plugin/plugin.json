@@ -1,0 +1,9 @@
+{
+  "name": "proposal-ppt",
+  "version": "3.6.0",
+  "description": "RFP 문서를 분석하여 Impact-8 구조의 입찰 제안서 PPTX를 자동 생성하는 플러그인. slide_kit.py 기반 40~80장 제안서 생성.",
+  "author": {
+    "name": "stevehan",
+    "email": "stevehan@antigravity.kr"
+  }
+}

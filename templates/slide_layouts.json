@@ -1,0 +1,105 @@
+{
+  "template_info": {
+    "name": "입찰 제안서 기본 템플릿",
+    "version": "1.0.0",
+    "description": "입찰 제안서용 슬라이드 마스터 템플릿"
+  },
+
+  "slide_size": {
+    "width_inches": 13.33,
+    "height_inches": 7.5
+  },
+
+  "design_system": {
+    "colors": {
+      "primary": "#005293",
+      "secondary": "#0096C7",
+      "accent": "#FF6B00",
+      "success": "#28A745",
+      "warning": "#FFC107",
+      "danger": "#DC3545",
+      "text_dark": "#333333",
+      "text_light": "#808080",
+      "background": "#FFFFFF",
+      "background_light": "#F5F5F5"
+    },
+    "typography": {
+      "font_family": "맑은 고딕",
+      "font_family_en": "Arial",
+      "sizes": {
+        "cover_title": 44,
+        "part_title": 40,
+        "slide_title": 28,
+        "subtitle": 20,
+        "body": 16,
+        "small": 14,
+        "caption": 12
+      }
+    }
+  },
+
+  "layouts": {
+    "title": {
+      "index": 0,
+      "name": "Title Slide",
+      "description": "표지 슬라이드"
+    },
+    "section": {
+      "index": 2,
+      "name": "Section Header",
+      "description": "Part 구분자 슬라이드"
+    },
+    "content": {
+      "index": 1,
+      "name": "Title and Content",
+      "description": "기본 콘텐츠 슬라이드"
+    },
+    "two_column": {
+      "index": 3,
+      "name": "Two Content",
+      "description": "2단 레이아웃"
+    },
+    "comparison": {
+      "index": 4,
+      "name": "Comparison",
+      "description": "비교 레이아웃"
+    },
+    "title_only": {
+      "index": 5,
+      "name": "Title Only",
+      "description": "제목만 있는 레이아웃"
+    },
+    "blank": {
+      "index": 6,
+      "name": "Blank",
+      "description": "빈 슬라이드 (커스텀용)"
+    }
+  },
+
+  "part_guidelines": {
+    "part1_executive_summary": {
+      "recommended_slides": [3, 4],
+      "typical_types": ["title", "content", "content", "content"]
+    },
+    "part2_approach": {
+      "recommended_slides": [4, 6],
+      "typical_types": ["title", "content", "table", "two_column", "content"]
+    },
+    "part3_execution": {
+      "recommended_slides": [6, 8],
+      "typical_types": ["title", "timeline", "content", "table", "table", "content"]
+    },
+    "part4_capability": {
+      "recommended_slides": [4, 6],
+      "typical_types": ["title", "content", "table", "table", "org_chart"]
+    },
+    "part5_investment": {
+      "recommended_slides": [3, 5],
+      "typical_types": ["title", "table", "content", "chart"]
+    },
+    "part6_appendix": {
+      "recommended_slides": [2, 4],
+      "typical_types": ["title", "content", "table"]
+    }
+  }
+}

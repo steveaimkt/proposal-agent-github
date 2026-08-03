@@ -1,0 +1,1 @@
+output/$ARGUMENTS 폴더의 결과물을 열어줘 (pptx, html 등 있는 파일 모두)

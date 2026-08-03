@@ -1,7 +1,7 @@
 """
 PPTX 생성 오케스트레이터 (v3.0 - Impact-8 Framework)
 
-[회사명] 레이어: ProposalContent → PPTX 변환 (Modern 스타일)
+안티그래비티 레이어: ProposalContent → PPTX 변환 (KPR 스타일)
 """
 
 from pathlib import Path
@@ -22,7 +22,7 @@ class PPTXOrchestrator:
     """
     PPTX 생성 오케스트레이터 (v3.0 - Impact-8 Framework)
 
-    [회사명] 레이어: Claude 콘텐츠 → Modern 스타일 PPTX
+    안티그래비티 레이어: Claude 콘텐츠 → KPR 스타일 PPTX
     """
 
     # Impact-8 Phase 제목
@@ -50,11 +50,11 @@ class PPTXOrchestrator:
         self,
         content: ProposalContent,
         output_path: Path,
-        template_name: str = "modern",
+        template_name: str = "kpr_modern",
         progress_callback: Optional[Callable] = None,
     ) -> Path:
         """
-        ProposalContent를 PPTX로 변환 (Impact-8 Framework, Modern 스타일)
+        ProposalContent를 PPTX로 변환 (Impact-8 Framework, KPR 스타일)
 
         Args:
             content: Claude가 생성한 제안서 콘텐츠 (Impact-8 구조)
@@ -66,7 +66,7 @@ class PPTXOrchestrator:
             생성된 PPTX 파일 경로
         """
         try:
-            # 프레젠테이션 초기화 (Modern 스타일 적용)
+            # 프레젠테이션 초기화 (KPR 스타일 적용)
             self.generator.create_presentation(template_name)
 
             # 총 단계: 티저 + Phase 1~7 + 저장
@@ -132,7 +132,7 @@ class PPTXOrchestrator:
         """
         Phase 0: HOOK (티저) 슬라이드 추가
 
-        Modern 스타일: 다크 배경, 임팩트 있는 오프닝
+        KPR 스타일: 다크 배경, 임팩트 있는 오프닝
         """
         for slide in teaser.slides:
             slide_type = slide.slide_type.value if slide.slide_type else "teaser"

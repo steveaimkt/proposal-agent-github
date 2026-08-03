@@ -2,7 +2,7 @@
 """
 slide_kit.py — 입찰 제안서 PPTX 공통 렌더링 툴킷 v3.6
 
-컨설팅 스타일 + Modern 컬러 시스템
+McKinsey 컨설팅 스타일 + KPR 컬러 시스템
 - 미세 그림자 + 그라디언트 깊이감
 - 라운드 코너 카드 + 직각 도형 혼용
 - 도형 위 텍스트는 항상 중앙 정렬
@@ -64,7 +64,7 @@ def lighten(color, amount=0.35):
     return RGBColor(lr, lg, lb)
 
 
-# 컬러 팔레트 (Modern 절제 스타일)
+# 컬러 팔레트 (KPR + McKinsey 절제)
 C = {
     "primary":   RGBColor(0, 44, 95),       # #002C5F  주색 (다크블루)
     "secondary": RGBColor(0, 170, 210),      # #00AAD2  보조색 (스카이블루)
@@ -231,6 +231,14 @@ def OBOX(s, l, t, w, h, text="", sz=13, tc=None, b=False, lc=None):
 #  4. 텍스트 헬퍼
 # ═══════════════════════════════════════════════════════════════
 
+def _text_height(sz, lines, ls=1.4):
+    """대형 텍스트의 실제 렌더링 높이 추정 (인치)
+
+    line_spacing = Pt(int(sz * ls)) → 줄당 높이 = sz * ls / 72
+    """
+    return lines * (sz * ls) / 72
+
+
 def T(s, l, t, w, h, text, sz=13, c=None, b=False, al=PP_ALIGN.LEFT, ls=1.4,
       fn=None):
     """단일 스타일 텍스트
@@ -369,18 +377,21 @@ def SRC(s, text):
       f"Source: {text}", sz=SZ["source"], c=C["gray"])
 
 
-def TB(s, text, pg=None, src=None):
+def TB(s, text, pg=None, src=None, dark=False):
     """Action Title 상단바 (McKinsey 스타일)
 
     - 좌측 프라이머리 라인
     - Action Title = 인사이트 기반 제목 (문장형)
     - 하단 구분선
+    - dark=True: 다크 배경용 (흰색 텍스트, 밝은 구분선)
     """
     R(s, Inches(0), Inches(0), Inches(0.08), SH, f=C["primary"])
+    txt_c = C["white"] if dark else C["dark"]
+    line_c = RGBColor(0x44, 0x44, 0x44) if dark else C["lgray"]
     T(s, ML, Inches(0.35), CW, Inches(0.55),
-      text, sz=SZ["action"], c=C["dark"], b=True,
+      text, sz=SZ["action"], c=txt_c, b=True,
       fn=FONT_W["semibold"])
-    R(s, ML, Inches(0.88), CW, Pt(1), f=C["lgray"])
+    R(s, ML, Inches(0.88), CW, Pt(1), f=line_c)
     if pg:
         PN(s, pg)
     if src:
@@ -493,18 +504,28 @@ def COLS(s, items, y=None, h=None, colors=None, show_header=True, shadow=True):
                 add_shadow(card_sh, preset="card")
             BOX(s, x, y, Inches(col_w), header_h, colors[i],
                 title, sz=SZ["body"], tc=C["white"], b=True)
-            MT(s, x + Inches(0.15), y + header_h + Inches(0.1),
-               Inches(col_w - 0.3), h - header_h - Inches(0.2),
-               body, sz=SZ["body_sm"], bul=True)
+            _bx = x + Inches(0.15)
+            _by = y + header_h + Inches(0.1)
+            _bw = Inches(col_w - 0.3)
+            _bh = h - header_h - Inches(0.2)
+            if isinstance(body, list):
+                MT(s, _bx, _by, _bw, _bh, body, sz=SZ["body_sm"], bul=True)
+            else:
+                T(s, _bx, _by, _bw, _bh, body, sz=SZ["body_sm"])
         else:
             header_h_ns = Inches(0.5)
             OBOX(s, x, y, Inches(col_w), header_h_ns, title, sz=SZ["body"],
                  tc=C["primary"], b=True, lc=colors[i])
             R(s, x, y + header_h_ns, Inches(col_w), h - header_h_ns,
               lc=colors[i], lw=1.5)
-            MT(s, x + Inches(0.15), y + header_h_ns + Inches(0.1),
-               Inches(col_w - 0.3), h - header_h_ns - Inches(0.2),
-               body, sz=SZ["body_sm"], bul=True)
+            _bx = x + Inches(0.15)
+            _by = y + header_h_ns + Inches(0.1)
+            _bw = Inches(col_w - 0.3)
+            _bh = h - header_h_ns - Inches(0.2)
+            if isinstance(body, list):
+                MT(s, _bx, _by, _bw, _bh, body, sz=SZ["body_sm"], bul=True)
+            else:
+                T(s, _bx, _by, _bw, _bh, body, sz=SZ["body_sm"])
 
 
 def PYRAMID(s, levels, y=None, w_max=None, h_total=None):
@@ -783,20 +804,23 @@ def slide_cover(prs, project_name, client_name, year="2026",
     R(s, Inches(0), Inches(0), SW, Pt(4), f=C["secondary"])
     # 좌측 세로 악센트 (미세한 시각 앵커)
     R(s, Inches(0.35), Inches(1.5), Pt(3), Inches(4.0), f=C["secondary"])
-    # 프로젝트명
-    title_tb = T(s, ML, Inches(1.8), CW, Inches(2.2),
+    # 프로젝트명 — 줄 수에 따라 동적 높이
+    n_lines = project_name.count('\n') + 1
+    title_h = _text_height(SZ["hero"], n_lines)
+    title_tb = T(s, ML, Inches(1.8), CW, Inches(title_h),
                  project_name, sz=SZ["hero"], c=C["white"], b=True,
                  al=PP_ALIGN.LEFT, fn=FONT_W["bold"])
     set_char_spacing(title_tb, 100)
-    # 구분선
-    R(s, ML, Inches(4.2), Inches(3), Pt(2), f=C["secondary"])
+    # 구분선 — 타이틀 아래 0.2" 여유
+    div_y = 1.8 + title_h + 0.2
+    R(s, ML, Inches(div_y), Inches(3), Pt(2), f=C["secondary"])
     # 부제
     if tagline:
-        T(s, ML, Inches(4.5), CW, Inches(0.5),
+        T(s, ML, Inches(div_y + 0.3), CW, Inches(0.5),
           tagline, sz=SZ["subtitle"], c=C["lgray"],
           fn=FONT_W["light"])
     # 연도 + 발주처
-    T(s, ML, Inches(5.2), CW, Inches(0.4),
+    T(s, ML, Inches(div_y + 1.0), CW, Inches(0.4),
       f"{year}  |  {client_name}", sz=SZ["body"], c=C["gray"],
       fn=FONT_W["medium"])
     # 수행사명
@@ -954,21 +978,24 @@ def slide_closing(prs, message="감사합니다", tagline="",
     R(s, Inches(0), Inches(0), SW, Pt(4), f=C["secondary"])
     # 좌측 세로 악센트
     R(s, Inches(0.35), Inches(2.2), Pt(3), Inches(2.0), f=C["secondary"])
-    # 메인 메시지
-    msg_tb = T(s, ML, Inches(2.5), CW, Inches(1.0),
+    # 메인 메시지 — 줄 수에 따라 동적 높이
+    n_lines = message.count('\n') + 1
+    msg_h = _text_height(SZ["hero"], n_lines)
+    msg_tb = T(s, ML, Inches(2.5), CW, Inches(msg_h),
                message, sz=SZ["hero"], c=C["white"], b=True, al=PP_ALIGN.LEFT,
                fn=FONT_W["bold"])
     set_char_spacing(msg_tb, 100)
-    # 구분선
-    R(s, ML, Inches(3.8), Inches(2), Pt(2), f=C["secondary"])
+    # 구분선 — 메시지 아래 0.2" 여유
+    div_y = 2.5 + msg_h + 0.2
+    R(s, ML, Inches(div_y), Inches(2), Pt(2), f=C["secondary"])
     # 태그라인
     if tagline:
-        T(s, ML, Inches(4.1), CW, Inches(0.4),
+        T(s, ML, Inches(div_y + 0.3), CW, Inches(0.4),
           tagline, sz=SZ["subtitle"], c=C["lgray"],
           fn=FONT_W["light"])
     # 프로젝트
     if project_title:
-        T(s, ML, Inches(4.7), CW, Inches(0.4),
+        T(s, ML, Inches(div_y + 0.9), CW, Inches(0.4),
           project_title, sz=SZ["body"], c=C["gray"],
           fn=FONT_W["medium"])
     # 연락처
@@ -1979,7 +2006,7 @@ def BAR_CHART(s, x, y, w, h, categories, series_data, title="",
         chart.legend.font.size = Pt(SZ["caption"])
         chart.legend.font.name = FONT
 
-    # Modern 스타일 적용
+    # KPR 스타일 적용
     if colors is None:
         colors = [C["primary"], C["secondary"], C["teal"], C["accent"]]
     plot = chart.plots[0]
@@ -2024,7 +2051,7 @@ def PIE_CHART(s, x, y, w, h, categories, values, title="", colors=None, donut=Fa
     chart.legend.font.size = Pt(SZ["caption"])
     chart.legend.font.name = FONT
 
-    # Modern 스타일 색상
+    # KPR 스타일 색상
     if colors is None:
         colors = [C["primary"], C["secondary"], C["teal"], C["accent"],
                   C["green"], C["gold"], C["gray"], C["orange"]]
@@ -2062,7 +2089,7 @@ def LINE_CHART(s, x, y, w, h, categories, series_data, title="",
         chart.legend.font.size = Pt(SZ["caption"])
         chart.legend.font.name = FONT
 
-    # Modern 스타일 적용
+    # KPR 스타일 적용
     if colors is None:
         colors = [C["primary"], C["secondary"], C["teal"], C["accent"]]
     plot = chart.plots[0]
@@ -2090,7 +2117,7 @@ def LINE_CHART(s, x, y, w, h, categories, series_data, title="",
 # ═══════════════════════════════════════════════════════════════
 
 THEMES = {
-    "default_blue": {
+    "kpr_blue": {
         "primary": (0, 44, 95), "secondary": (0, 170, 210),
         "teal": (0, 161, 156), "accent": (230, 51, 18),
         "dark": (33, 33, 33), "light": (245, 245, 245),
@@ -2124,7 +2151,7 @@ def apply_theme(theme_name):
     """컬러 팔레트 일괄 변경
 
     Args:
-        theme_name: THEMES 딕셔너리의 키 (예: "default_blue", "warm", "forest")
+        theme_name: THEMES 딕셔너리의 키 (예: "kpr_blue", "warm", "forest")
     """
     theme = THEMES.get(theme_name)
     if not theme:
@@ -2136,7 +2163,7 @@ def apply_theme(theme_name):
 
 
 def reset_theme():
-    """테마를 기본값(default_blue)으로 복원"""
+    """테마를 기본값(kpr_blue)으로 복원"""
     for k, v in _original_colors.items():
         C[k] = v
 

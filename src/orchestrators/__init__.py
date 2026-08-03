@@ -2,5 +2,6 @@
 
 from .proposal_orchestrator import ProposalOrchestrator
 from .pptx_orchestrator import PPTXOrchestrator
+from .pipeline import PostProcessor
 
-__all__ = ["ProposalOrchestrator", "PPTXOrchestrator"]
+__all__ = ["ProposalOrchestrator", "PPTXOrchestrator", "PostProcessor"]
