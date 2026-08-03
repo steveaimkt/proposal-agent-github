@@ -97,6 +97,31 @@ SPARK-6 프레임워크, S-E-P 설득 구조, **8-Step 팀 기반 파이프라�
 
 ---
 
+## GitHub 업로드 (⚠️ 기밀 주의)
+
+공개 저장소: https://github.com/steveaimkt/proposal-agent-github
+
+**이 프로젝트 폴더를 직접 GitHub에 올리지 말 것.** RFP 원문·디자인 레퍼런스·
+생성 산출물·회사 프로필이 섞여 있다. 반드시 `_github/` 미러를 경유한다.
+
+```bash
+python3 sync_github.py          # 안전한 파일만 _github/ 로 동기화 + 안전검사
+cd _github && git add -A && git commit -m "..." && git push
+```
+
+- `sync_github.py` 는 **화이트리스트 방식** — `ALLOW_DIRS`/`ALLOW_FILES` 에
+  명시된 것만 복사한다. 새 폴더는 기본 제외이므로, 공개할 파일이 늘면
+  화이트리스트에 직접 추가해야 한다.
+- 자동으로 치환: `/Users/…` 개인 경로 → `<PROJECT_ROOT>`, 자사명 → `[자사명]`
+- 안전검사에서 기밀 확장자(pdf/pptx/key/docx/hwp)·시크릿·개인정보가 걸리면
+  **종료코드 1** 로 중단된다. 검사 실패 상태로 푸시 금지.
+- `python3 sync_github.py --check` 로 복사 없이 검사만 가능.
+
+**절대 업로드 금지**: `제안요청서/` · `디자인 레퍼런스/` · `output/` ·
+`company_data/` · `input/` · `_archive/` · `.env` · `.claude/settings*.json`
+
+---
+
 ## 상세 규칙 참조
 
 규칙 상세는 `.claude/rules/` 에서 자동 로드:
