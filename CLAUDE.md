@@ -56,35 +56,48 @@ SPARK-6 프레임워크, S-E-P 설득 구조, **8-Step 팀 기반 파이프라�
 
 ---
 
-## 커맨드 체계
+## 커맨드 체계 (14종)
+
+### 파이프라인 전체
 
 | 커맨드 | 동작 |
 |--------|------|
 | `/start 테스트 XX` | 유형 + 출력 형식 선택 → 8-Step 전체 |
-| `/p 테스트 XX` | 입찰 모드 기본, 스마트 시작 |
-| `/pf 테스트 XX` | HTML→Figma 모드 |
-| `/brainstorm 테스트 XX` | 캠페인 브레인스토밍 → campaign_brief.md |
-| `/research 테스트 XX` | 4개 병렬 리서치 (Step 2) |
-| `/convert 테스트 XX` | JSON+HTML (Step 5) |
-| `/r 테스트 XX` | QC 검수 — 7개 전문 QA (Step 6) |
-| `/e 테스트 XX` | 스크립트 편집 |
-| `/run 테스트 XX` | PPTX 스크립트 실행 |
-| `/open 테스트 XX` | 결과물 열기 |
+| `/p 테스트 XX` | 입찰 모드 고정, HTML→Figma 기본 (`--format pptx` 로 전환) |
+| `/pf 테스트 XX` | HTML→Figma 모드 고정 |
+
+### Step 단독 실행
+
+| 커맨드 | Step | 동작 |
+|--------|------|------|
+| `/analyze 테스트 XX` | 1 | RFP·마케팅 플랜 분석 |
+| `/research 테스트 XX` | 2 | 4개 병렬 리서치 |
+| `/script 테스트 XX` | 3 | SPARK-6 콘텐츠 기획 ★필수 승인 |
+| `/design 테스트 XX` | 4 | 레퍼런스 분석 + 도식화 전략 |
+| `/convert 테스트 XX` | 5 | JSON 변환 + HTML 렌더링 |
+| `/r 테스트 XX` | 6 | QC 검수 — 7개 전문 QA × 2라운드 |
+
+### 보조
+
+| 커맨드 | 동작 |
+|--------|------|
+| `/status 테스트 XX` | 진행 상황 확인 → 다음 Step 안내 (읽기 전용) |
+| `/brainstorm 테스트 XX` | 캠페인 브레인스토밍 → `campaign_brief.md` |
+| `/e 테스트 XX` | `proposal_script.md` 편집 (3뷰 분석) |
+| `/run 테스트 XX` | PPTX 스크립트 실행 (PPTX 모드 전용) |
+| `/open 테스트 XX` | 산출물 열기 |
+
+모든 커맨드는 frontmatter(`description` / `argument-hint`)를 가진다.
+새 커맨드를 추가하면 **이 표와 frontmatter를 함께** 갱신할 것.
 
 ---
 
 ## 스마트 시작
 
-기존 산출물 감지 → 해당 Step부터 시작:
+기존 산출물을 감지해 해당 Step부터 재개한다.
 
-| 감지 파일 | 시작 Step |
-|----------|----------|
-| `campaign_brief.md` | Step 3 (스크립트, 리서치 건너뜀) |
-| `proposal_slides.json` | Step 5 (HTML 렌더링만) |
-| `visualization_strategy.md` | Step 5 (JSON 변환부터) |
-| `proposal_script.md` | Step 4 (디자인 전략) |
-| `rfp_analysis.md` / `mkt_analysis.md` | Step 2 (리서치) |
-| 없음 | Step 0 (전체) |
+**정의는 `.claude/rules/smart-start.md` 한 곳에만 둔다.** 여기에 표를 복사하지 말 것 —
+과거 4곳에 복붙돼 있다가 서로 어긋난 적이 있다.
 
 ---
 
@@ -132,3 +145,6 @@ cd _github && git add -A && git commit -m "..." && git push
 - HTML→Figma 파이프라인 · 실행 방법 → `html-figma-mode.md`
 - PPTX 모드 (slide_kit.py) → `pptx-rules.md` (경로 조건부 로드)
 - 8-Step 체크리스트 (MUST/SHOULD/NICE) → `step-checklists.md`
+- 스마트 시작 감지 순서 (단일 출처) → `smart-start.md`
+
+도식화 패턴 40종 → `.claude/skills/visualizer/references/diagram-patterns.md`

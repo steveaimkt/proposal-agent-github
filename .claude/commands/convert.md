@@ -1,33 +1,51 @@
-output/$ARGUMENTS 폴더의 proposal_script.md를 JSON v2.0으로 변환하고 Gemini 디자인을 적용합니다.
-
-`convert` 스킬을 참조하여 아래 절차를 수행하세요.
-
+---
+description: proposal_script.md → JSON + HTML 슬라이드 렌더링 (Step 5)
+argument-hint: 테스트 XX
 ---
 
-## 절차
+`output/$ARGUMENTS/proposal_script.md` 를 JSON v2.0으로 변환하고 HTML을 렌더링합니다.
+`convert` 스킬을 사용하세요.
 
-### 1. 스크립트 확인
-- `output/$ARGUMENTS/proposal_script.md` 존재 여부 확인
-- 없으면 사용자에게 안내: "먼저 `/script $ARGUMENTS`로 스크립트를 작성해주세요"
+## 1. 전제 확인
 
-### 2. JSON 변환
+- `output/$ARGUMENTS/proposal_script.md` — 없으면 중단:
+  "먼저 `/script $ARGUMENTS` 로 스크립트를 작성해주세요."
+- `output/$ARGUMENTS/visualization_strategy.md` — 없으면 경고 후 진행
+  (도식화 전략 없이 변환하면 layout_hint가 비어 품질이 떨어집니다.
+   `/design $ARGUMENTS` 를 먼저 권합니다.)
+
+## 2. JSON 변환
+
 ```bash
-python3 src/converters/script_to_json.py "output/$ARGUMENTS/proposal_script.md"
+python3 src/converters/script_to_json.py "output/$ARGUMENTS/proposal_script.md" \
+    --viz-strategy "output/$ARGUMENTS/visualization_strategy.md" \
+    --design-analysis "output/$ARGUMENTS/design_analysis.md"
 ```
-- 사용자가 디자인 노트를 제공했으면 `--design-note` 옵션 추가
-- 변환 결과 요약 출력 (슬라이드 수, Win Theme, KPI 등)
 
-### 3. 변환 결과 검증
-- 총 슬라이드 수가 스크립트와 일치하는지 확인
-- Win Theme, KPI가 올바르게 파싱되었는지 확인
-- 오류 있으면 수정 후 재변환
+## 3. 변환 검증
 
-### 4. Gemini 디자인 (선택)
-- 사용자가 디자인까지 요청한 경우:
-  - `proposal_slides.json`을 기반으로 Gemini API 호출
-  - HTML 슬라이드 생성 → `output/$ARGUMENTS/proposal.html`
-- 사용자가 JSON만 요청한 경우: 변환 완료 안내
+체크리스트 5-1~5-7 로 확인:
+- 슬라이드 수 = 스크립트 슬라이드 수 (5-1)
+- Win Theme 3개 파싱 (5-2)
+- S-E-P 분리: story / evidence[] / promise (5-3)
+- Evidence 출처 분리: text + source (5-4)
+- design_intent 채움률 80%+ (5-5)
+- layout_hint가 도식화 전략과 매칭 (5-6)
 
-### 5. 결과 안내
-- 생성된 파일 경로 안내
-- `open` 명령으로 파일 열기
+불일치가 있으면 수정 후 재변환.
+
+## 4. HTML 렌더링
+
+```bash
+python3 src/generators/html_slide_renderer.py "output/$ARGUMENTS/proposal_slides.json" \
+    --output-dir "output/$ARGUMENTS/"
+```
+
+출력: `slides/slide_01.html` ~ `slide_NN.html` + `preview.html`
+
+체크리스트 5-8~5-12 확인 (슬라이드 수 일치, 텍스트 보존, 16:9, 폰트).
+
+## 5. 결과 안내
+
+`preview.html` 을 열고 생성 파일 목록을 제시합니다.
+다음 단계로 `/r $ARGUMENTS` (QC 검수)를 안내하세요.

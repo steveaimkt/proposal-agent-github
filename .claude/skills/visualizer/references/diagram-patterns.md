@@ -1471,3 +1471,282 @@
   margin-top: 4px;
 }
 ```
+
+---
+
+# 리포트형 패턴 (출처: 팀스파르타 2026 AX 리포트 분석)
+
+분석 원문: `디자인 레퍼런스/팀스파르타_AX리포트_장표분석.md`
+스파르타 원본은 빨강 단색이나, 아래는 **구조만 차용하고 우리 팔레트로 환산**했다.
+
+## 명도 계단 (Tint Scale) — 위 패턴들의 공통 기반
+
+단일 색상 6단계로 순서·강도·심각도를 표현한다. 색이 곧 의미를 운반한다.
+
+```css
+:root {
+  --tint-1: #E6F4F9;  /* 최약 — 1단계, 배경 필, 링 트랙 */
+  --tint-2: #99D5E8;  /* 약   — 2단계 */
+  --tint-3: #4DB8D8;  /* 중   — 3단계 */
+  --tint-4: #00AAD2;  /* 강   — 4단계 (= --secondary) */
+  --tint-5: #0071A8;  /* 최강 — 5단계 */
+  --tint-6: #002C5F;  /* 극강 — 최종 단계 (= --primary) */
+  --neutral-other: #9E9E9E;  /* 비교 대상(경쟁사·현행·미달) 전용 */
+}
+```
+
+**규칙 1**: 단계가 있는 도식은 반드시 이 계단을 따른다(임의 색 배정 금지).
+**규칙 2**: 회색 `--neutral-other`는 "중립"이 아니라 **"우리가 아닌 쪽"** 전용이다.
+
+## 오빗 링 (Orbit Ring — 외곽→중앙 수렴)
+
+`방사형 (Hub & Spoke)`의 역방향. 4개 요소가 하나의 결론을 만든다는 논리에 쓴다.
+
+```css
+.orbit {
+  position: relative;
+  width: 460px; height: 460px;
+  margin: 0 auto;
+}
+.orbit-ring {
+  position: absolute; inset: 0;
+  border-radius: 50%;
+  background: var(--tint-1);
+}
+.orbit-core {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 220px; height: 220px;
+  border-radius: 50%;
+  background: var(--white);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  font-size: 24px; font-weight: 700; line-height: 1.35;
+  color: var(--dark);
+  text-align: center;
+  z-index: 2;
+}
+.orbit-node {
+  position: absolute;
+  width: 132px; height: 132px;
+  border-radius: 50%;
+  background: var(--tint-4);
+  color: var(--white);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px; font-weight: 600; line-height: 1.4;
+  text-align: center;
+  z-index: 3;
+}
+.orbit-node.tl { top: 0;    left: 0; }
+.orbit-node.tr { top: 0;    right: 0; }
+.orbit-node.bl { bottom: 0; left: 0; }
+.orbit-node.br { bottom: 0; right: 0; }
+
+/* 링 위 수렴 셰브론 — 중앙을 향해 겹쳐 배치 */
+.orbit-chev {
+  position: absolute;
+  color: var(--tint-3);
+  font-size: 20px; letter-spacing: -4px;
+  z-index: 2;
+}
+.orbit-chev.top    { top: 30px;    left: 50%; transform: translateX(-50%); }
+.orbit-chev.bottom { bottom: 30px; left: 50%; transform: translateX(-50%); }
+.orbit-chev.left   { left: 34px;   top: 50%;  transform: translateY(-50%); }
+.orbit-chev.right  { right: 34px;  top: 50%;  transform: translateY(-50%); }
+```
+
+## 단계–대조 매핑 (Stage-Contrast Map)
+
+좌측 단계 로드맵 + 우측 실패/성공 2열 대조를 한 화면에. "현행 문제 → 우리 해법" 장표용.
+
+```css
+.stagemap { display: grid; grid-template-columns: 340px 40px 1fr; gap: 0; }
+.stagemap-stages { display: flex; flex-direction: column; gap: 34px; }
+.stagemap-pill {
+  border-radius: 999px;
+  padding: 26px 20px;
+  text-align: center;
+  font-size: 17px; font-weight: 700;
+}
+.stagemap-pill.s1 { background: var(--tint-1); color: var(--dark); }
+.stagemap-pill.s2 { background: var(--tint-3); color: var(--white); }
+.stagemap-pill.s3 { background: var(--tint-5); color: var(--white); }
+.stagemap-arrow {
+  text-align: center; color: var(--tint-3);
+  font-size: 18px; letter-spacing: -3px;
+}
+.stagemap-connector {
+  border-top: 1px dashed #D0D0D0;
+  align-self: center; height: 0;
+}
+.stagemap-table { display: grid; grid-template-columns: 180px 1fr 1fr; }
+.stagemap-th {
+  font-size: 14px; font-weight: 700; color: var(--dark);
+  padding: 0 0 14px 18px;
+  border-bottom: 1px solid #E8E8E8;
+}
+.stagemap-band {
+  background: var(--tint-3); color: var(--white);
+  font-size: 16px; font-weight: 700;
+  display: flex; align-items: center; padding-left: 18px;
+}
+.stagemap-cell { padding: 22px 18px; background: #FAFAFA; }
+.stagemap-cell .t { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+.stagemap-cell .d { font-size: 13px; color: #777; line-height: 1.55; }
+.stagemap-cell.fail .t { color: var(--neutral-other); }
+.stagemap-cell.win  .t { color: var(--primary); }
+```
+
+## 버블 스케일 클러스터 (Bubble Scale Cluster)
+
+값 크기 = 원 지름. 격자 없이 비정렬 배치, 최댓값을 중앙에. 수치 4~5개 크기 비교용.
+
+```css
+.bubbles { position: relative; width: 100%; height: 420px; }
+.bubble {
+  position: absolute;
+  border-radius: 50%;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center; line-height: 1.3;
+}
+.bubble .v { font-weight: 700; }
+.bubble .l { font-size: 12px; opacity: .85; margin-top: 4px; }
+/* 크기·색 = 값의 위계 */
+.bubble.xl { width: 230px; height: 230px; background: var(--tint-4); color: var(--white); }
+.bubble.xl .v { font-size: 34px; }
+.bubble.lg { width: 165px; height: 165px; background: var(--tint-2); color: var(--dark); }
+.bubble.lg .v { font-size: 25px; }
+.bubble.md { width: 128px; height: 128px; background: var(--tint-6); color: var(--white); }
+.bubble.md .v { font-size: 20px; }
+.bubble.sm { width: 96px;  height: 96px;  background: var(--tint-1); color: var(--dark); }
+.bubble.sm .v { font-size: 16px; }
+/* 배치는 슬라이드마다 조정 — 중앙 최댓값 기준 비대칭으로 */
+```
+
+## 감쇠 플로우 (Decay Flow)
+
+원 크기는 고정, **색만 감쇠**시켜 악화 경로를 표현. 역순이면 개선 경로.
+
+```css
+.decay { display: flex; align-items: center; justify-content: center; gap: 0; }
+.decay-node {
+  width: 150px; height: 150px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  text-align: center; font-size: 14px; font-weight: 600;
+  padding: 12px;
+}
+.decay-node.n1 { background: var(--tint-6); color: var(--white); }
+.decay-node.n2 { background: var(--tint-1); color: var(--dark); }
+.decay-node.n3 { background: var(--tint-1); color: var(--dark); opacity: .75; }
+.decay-node.n4 { background: #EDEDED;       color: var(--neutral-other); }
+.decay-arrow {
+  width: 54px; text-align: center;
+  color: #C8C8C8; font-size: 20px;
+}
+.decay-wrap {
+  background: #FAFAFA;
+  border-radius: 999px;
+  padding: 28px 40px;
+}
+```
+
+## 4단 히트 카드 (Severity Heat Cards)
+
+강점→핵심취약처럼 4구간 심각도를 색 농도로 표현. 각 칸은 라벨+수치.
+
+```css
+.heatcards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.heatcards-head {
+  font-size: 14px; font-weight: 700; color: #888;
+  text-align: center; padding-bottom: 10px;
+}
+.heatcard {
+  border-radius: 14px;
+  padding: 30px 22px;
+  min-height: 150px;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.heatcard .l { font-size: 15px; font-weight: 600; }
+.heatcard .v { font-size: 40px; font-weight: 700; }
+.heatcard.lv1 { background: #F4F4F4;    color: var(--dark); }
+.heatcard.lv2 { background: var(--tint-1); color: var(--dark); }
+.heatcard.lv3 { background: var(--tint-3); color: var(--white); }
+.heatcard.lv4 { background: var(--tint-6); color: var(--white); }
+.heatcard-badge {
+  display: inline-block;
+  background: var(--dark); color: var(--white);
+  font-size: 11px; font-weight: 700;
+  border-radius: 999px; padding: 4px 10px;
+  align-self: flex-start;
+}
+```
+
+## 설문 Q&A 카드 (Survey Q-Card)
+
+Q배지 + 질문 + 차트 + 💡각주 해석. **자체 설문 데이터가 있을 때만** 사용.
+없으면 출처 있는 외부 통계로 대체한다(체크리스트 2-2: 기관명/URL/연도 필수).
+
+```css
+.qcard {
+  background: #FAFAFA;
+  border-radius: 16px;
+  padding: 34px 32px;
+  display: grid; grid-template-columns: 320px 1fr; gap: 30px;
+}
+.qcard-badge {
+  display: inline-block;
+  background: var(--primary); color: var(--white);
+  font-size: 12px; font-weight: 700;
+  border-radius: 999px; padding: 5px 13px;
+  margin-bottom: 16px;
+}
+.qcard-q {
+  font-size: 19px; font-weight: 700; line-height: 1.5;
+  color: var(--dark);
+}
+.qcard-note {
+  margin-top: 20px;
+  font-size: 13px; color: #666; line-height: 1.65;
+  padding-left: 22px; position: relative;
+}
+.qcard-note::before {
+  content: "💡"; position: absolute; left: 0; top: 1px;
+}
+.qcard-source {
+  margin-top: 10px;
+  font-size: 11px; color: #999;
+}
+```
+
+## 챕터 그라데이션 divider (Chapter Gradient)
+
+Part 전환마다 1장. 붉은 방사형 대신 우리 Primary 축으로 환산.
+
+```css
+.chapter-divider {
+  width: 100%; height: 100%;
+  position: relative; overflow: hidden;
+  background:
+    radial-gradient(circle at 72% 50%, #0071A8 0%, transparent 55%),
+    radial-gradient(circle at 88% 42%, #00AAD2 0%, transparent 45%),
+    linear-gradient(120deg, var(--primary) 0%, #013F7D 100%);
+  display: flex; align-items: center;
+  padding: 0 90px;
+}
+.chapter-divider .num {
+  font-size: 26px; font-weight: 600;
+  color: rgba(255,255,255,.72);
+  width: 260px; flex-shrink: 0;
+}
+.chapter-divider .ttl {
+  font-size: 58px; font-weight: 700; line-height: 1.32;
+  color: var(--white);
+}
+.chapter-divider .sub {
+  margin-top: 18px;
+  font-size: 17px; color: rgba(255,255,255,.8);
+}
+```

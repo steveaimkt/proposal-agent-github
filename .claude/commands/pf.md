@@ -1,19 +1,22 @@
-제안요청서 폴더에 있는 $ARGUMENTS 폴더 내 파일을 분석한 후 HTML+Figma 제안서를 제작해줘
+---
+description: HTML→Figma 모드로 8-Step 실행 (preview.html + 개별 슬라이드)
+argument-hint: 테스트 XX
+---
 
-`generate` 스킬을 참조하여 7-Step 파이프라인을 **HTML→Figma 모드**로 실행하세요.
+`제안요청서/$ARGUMENTS/` 를 분석한 후 HTML+Figma 제안서를 제작합니다.
+`generate` 스킬로 **8-Step 파이프라인**을 **HTML→Figma 모드 고정**으로 실행하세요.
 
 ## 스마트 시작
 
-1. `output/$ARGUMENTS/proposal_slides.json` **있으면** → Step 5 (HTML 렌더링)부터
-2. `output/$ARGUMENTS/visualization_strategy.md` **있으면** → Step 5 (JSON 변환)부터
-3. `output/$ARGUMENTS/proposal_script.md` **있으면** → Step 4 (디자인 전략)부터
-4. `output/$ARGUMENTS/rfp_analysis.md` **있으면** → Step 2 (리서치)부터
-5. **아무것도 없으면** → Step 1부터 전체 실행
+`.claude/rules/smart-start.md` 의 감지 순서를 따릅니다.
+판정 결과를 먼저 알린 뒤 해당 Step부터 시작하세요.
 
-## HTML→Figma 모드 파이프라인
+## Step 1~4
 
-Step 1~4: 분석 → 리서치 → 기획(승인) → 디자인 전략
-Step 5: JSON 변환 + HTML 슬라이드 렌더링
+분석 → 리서치 → 기획(★승인) → 디자인 전략.
+상세 절차는 `/start` 커맨드 정의를 따릅니다.
+
+## Step 5: 제작
 
 ```bash
 python3 src/converters/script_to_json.py "output/$ARGUMENTS/proposal_script.md" \
@@ -25,15 +28,19 @@ python3 src/generators/html_slide_renderer.py "output/$ARGUMENTS/proposal_slides
 ```
 
 출력:
-- `output/$ARGUMENTS/slides/slide_01.html` ~ `slide_NN.html` (개별 HTML)
-- `output/$ARGUMENTS/preview.html` (통합 미리보기)
+- `output/$ARGUMENTS/proposal_slides.json`
+- `output/$ARGUMENTS/slides/slide_01.html` ~ `slide_NN.html`
+- `output/$ARGUMENTS/preview.html`
 
-Step 6: QC 검수
-Step 7: 수정 & Figma 변환 안내
-- html.to.design 플러그인으로 Figma 변환
-- Figma에서 미세 조정 (텍스트, 색상, 레이아웃)
-- Figma → PNG 추출 → PPTX 조립 (필요 시)
+## Step 6: 검수
 
-## 진행 방식
+`qc` 스킬 — 7개 전문 QA × 2라운드.
 
-각 단계 완료 후 **체크리스트 + 결과 요약**을 제시하고 사용자 컨펌 후 다음 단계로 진행.
+## Step 7: 수정 & Figma 변환
+
+1. CRITICAL 수정 (0건까지)
+2. Figma 변환 안내 — `html.to.design` 플러그인으로 `preview.html` 임포트
+3. Figma에서 미세 조정 (텍스트·색상·레이아웃)
+4. 필요 시 Figma → PNG 추출 → PPTX 조립
+
+상세는 `.claude/rules/html-figma-mode.md` 참조.
